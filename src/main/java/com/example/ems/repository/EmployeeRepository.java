@@ -20,4 +20,10 @@ public interface EmployeeRepository
     /** Finds an employee by unique email address. */
     Optional<Employee> findByEmail(String email);
 
+    /** Finds employees whose first name contains the given text (case-insensitive). */
+    List<Employee> findByFirstNameContainingIgnoreCase(String firstName);
+
+    /** Finds employees in the given department (case-insensitive). */
+    List<Employee> findByDepartmentIgnoreCase(String department);
+
 }

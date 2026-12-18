@@ -3,6 +3,9 @@ package com.example.ems.controller;
 import com.example.ems.entity.Employee;
 import com.example.ems.service.EmployeeService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -76,5 +79,44 @@ public class EmployeeController {
         employeeService.deleteEmployee(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    /** Searches employees by partial case-insensitive first name match. */
+    @GetMapping("/search")
+    public ResponseEntity<List<Employee>> searchEmployees(
+            @RequestParam String name) {
+
+        return ResponseEntity.ok(
+                employeeService.searchEmployeesByName(name)
+        );
+    }
+
+    /** Filters employees by case-insensitive department name. */
+    @GetMapping("/department")
+    public ResponseEntity<List<Employee>> getEmployeesByDepartment(
+            @RequestParam String department) {
+
+        return ResponseEntity.ok(
+                employeeService.getEmployeesByDepartment(department)
+        );
+    }
+
+    /** Returns a paginated and sorted slice of employees. */
+    @GetMapping("/paginated")
+    public ResponseEntity<Page<Employee>> getEmployeesWithPagination(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "firstName") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction) {
+
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        PageRequest pageable = PageRequest.of(page, size, sort);
+
+        return ResponseEntity.ok(
+                employeeService.getAllEmployees(pageable)
+        );
     }
 }

@@ -3,6 +3,8 @@ package com.example.ems.service;
 import com.example.ems.entity.Employee;
 import com.example.ems.exception.ResourceNotFoundException;
 import com.example.ems.repository.EmployeeRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -69,5 +71,22 @@ public class EmployeeServiceImpl implements EmployeeService {
     public void deleteEmployee(Long id) {
         Employee employee = getEmployeeById(id);
         employeeRepository.delete(employee);
+    }
+
+    @Override
+    public List<Employee> searchEmployeesByName(String name) {
+        return employeeRepository
+                .findByFirstNameContainingIgnoreCase(name);
+    }
+
+    @Override
+    public List<Employee> getEmployeesByDepartment(String department) {
+        return employeeRepository
+                .findByDepartmentIgnoreCase(department);
+    }
+
+    @Override
+    public Page<Employee> getAllEmployees(Pageable pageable) {
+        return employeeRepository.findAll(pageable);
     }
 }
