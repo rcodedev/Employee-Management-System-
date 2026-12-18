@@ -1,5 +1,6 @@
 package com.example.ems.controller;
 
+import com.example.ems.dto.EmployeePageResponse;
 import com.example.ems.entity.Employee;
 import com.example.ems.service.EmployeeService;
 import jakarta.validation.Valid;
@@ -101,9 +102,9 @@ public class EmployeeController {
         );
     }
 
-    /** Returns a paginated and sorted slice of employees. */
+    /** Returns a paginated and sorted slice of employees wrapped in {@link EmployeePageResponse}. */
     @GetMapping("/paginated")
-    public ResponseEntity<Page<Employee>> getEmployeesWithPagination(
+    public ResponseEntity<EmployeePageResponse> getEmployeesWithPagination(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size,
             @RequestParam(defaultValue = "firstName") String sortBy,
@@ -115,8 +116,25 @@ public class EmployeeController {
 
         PageRequest pageable = PageRequest.of(page, size, sort);
 
-        return ResponseEntity.ok(
-                employeeService.getAllEmployees(pageable)
-        );
+        Page<Employee> employeePage =
+                employeeService.getAllEmployees(pageable);
+
+        EmployeePageResponse.Pagination pagination =
+                new EmployeePageResponse.Pagination(
+                        employeePage.getNumber(),
+                        employeePage.getSize(),
+                        employeePage.getTotalElements(),
+                        employeePage.getTotalPages(),
+                        employeePage.isFirst(),
+                        employeePage.isLast()
+                );
+
+        EmployeePageResponse response =
+                new EmployeePageResponse(
+                        employeePage.getContent(),
+                        pagination
+                );
+
+        return ResponseEntity.ok(response);
     }
 }
