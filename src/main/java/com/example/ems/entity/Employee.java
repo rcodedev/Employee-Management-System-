@@ -1,6 +1,7 @@
 package com.example.ems.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 /**
  * JPA entity representing an employee record mapped to the {@code employees}
@@ -14,18 +15,25 @@ public class Employee {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "First name is required")
     @Column(name = "first_name", nullable = false)
     private String firstName;
 
+    @NotBlank(message = "Last name is required")
     @Column(name = "last_name", nullable = false)
     private String lastName;
 
+    @NotBlank(message = "Email is required")
+    @Email(message = "Enter a valid email address")
     @Column(nullable = false, unique = true)
     private String email;
 
+    @NotBlank(message = "Department is required")
     @Column
     private String department;
 
+    @NotNull(message = "Salary is required")
+    @Positive(message = "Salary must be greater than zero")
     @Column
     private Double salary;
 

@@ -2,6 +2,7 @@ package com.example.ems.controller;
 
 import com.example.ems.entity.Employee;
 import com.example.ems.service.EmployeeService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +26,7 @@ public class EmployeeController {
     /** Creates a new employee and returns HTTP 201 Created. */
     @PostMapping
     public ResponseEntity<Employee> addEmployee(
-            @RequestBody Employee employee) {
+            @Valid @RequestBody Employee employee) {
 
         Employee savedEmployee =
                 employeeService.saveEmployee(employee);
@@ -59,7 +60,7 @@ public class EmployeeController {
     @PutMapping("/{id}")
     public ResponseEntity<Employee> updateEmployee(
             @PathVariable Long id,
-            @RequestBody Employee employee) {
+            @Valid @RequestBody Employee employee) {
 
         Employee updatedEmployee =
                 employeeService.updateEmployee(id, employee);

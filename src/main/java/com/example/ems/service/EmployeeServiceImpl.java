@@ -1,6 +1,7 @@
 package com.example.ems.service;
 
 import com.example.ems.entity.Employee;
+import com.example.ems.exception.ResourceNotFoundException;
 import com.example.ems.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
 
@@ -34,7 +35,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     public Employee getEmployeeById(Long id) {
         return employeeRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException(
+                        new ResourceNotFoundException(
                                 "Employee not found with ID: " + id
                         )
                 );
